@@ -1,107 +1,94 @@
 <div align="center">
-  <img src="dist/assets/brand/icon-192.png" alt="Ícone TudoNosso777" width="100">
+  <img src="dist/assets/brand/icon-192.png" alt="Ícone do TudoNosso777" width="100">
   <h1>TudoNosso777</h1>
-  <p><strong>O que é nosso é nosso. O que é seu a gente toma.</strong></p>
-  <p>Paródia brasileira de plataformas de apostas — 100% fictícia.</p>
-  <img src="dist/assets/social/tudonosso777-card.jpg" alt="Arte satírica da plataforma e seus mascotes" width="800">
+  <p>Paródia brasileira de plataformas de apostas e promessas de dinheiro fácil.</p>
+  <img src="dist/assets/social/tudonosso777-card.jpg" alt="Arte do TudoNosso777 com os mascotes da plataforma" width="800">
 </div>
 
 ## Sobre o projeto
 
-O TudoNosso777 nasceu como uma brincadeira e um experimento de desenvolvimento web. A ideia é satirizar a publicidade, as promessas de dinheiro fácil e as mecânicas das plataformas de apostas, usando personagens absurdos, humor brasileiro e créditos exclusivamente virtuais.
+O TudoNosso777 é um jogo de navegador que usa humor brasileiro, mascotes e situações absurdas para satirizar a publicidade de apostas e chamar atenção para seus riscos. As simulações exageram promessas de lucro fácil e mostram como a busca por recuperar perdas pode prolongar uma sessão.
 
-**Não é uma casa de apostas real.** Não há depósitos, saques, pagamentos via Pix, compra de créditos ou prêmios em dinheiro. O saldo não possui valor financeiro. Trata-se de uma experiência de entretenimento e conscientização sobre os riscos das apostas, não de um incentivo a apostar.
+**A plataforma é fictícia.** Todos os jogos usam créditos virtuais sem valor financeiro. Não há dinheiro real, depósitos, saques, pagamentos via Pix, compra de créditos ou prêmios em dinheiro. Algumas falas contêm palavrões e humor ácido.
 
-> Aqui o dinheiro era fictício. Na vida real, o prejuízo poderia não ser.
+## Jogos e mascotes
 
-A experiência não pretende reproduzir fielmente as probabilidades de operadores reais, diagnosticar dependência ou prestar orientação financeira. Algumas falas contêm palavrões e humor ácido. Todos os personagens, empresas, transações e situações da narrativa são fictícios ou satíricos; o projeto não possui vínculo com operadores reais e não oferece serviços de clonagem de cartões ou consulta de dados pessoais.
+| Jogo | Mascote | Como funciona |
+| --- | --- | --- |
+| **Fortune Vulture** | Urubu | Caça-níquel satírico com três rolos, cinco linhas, modo turbo e o especial Revoada do Milhão. |
+| **Avião do Loss** | Comandante Urubaldo | Um avião de papel da Loss Airlines sobe com um multiplicador. O jogador pode encerrar a rodada antes da queda. |
+| **CPF Minado** | Jegue das InfoCC | Em uma grade de 25 casas, o jogador procura maletas douradas e tenta evitar boletos-bomba. |
+| **FaliTrade** | Mico Trader | O jogador prevê a direção de ativos fictícios em gráficos acompanhados de notícias e comentários satíricos. |
 
-## Jogos e recursos
+## Funcionalidades
 
-| Jogo | O que é |
-| --- | --- |
-| **Fortune Vulture** | Caça-níquel satírico de três rolos, cinco linhas, mascote Urubu, modo turbo e evento Revoada do Milhão. |
-| **Avião do Loss** | Paródia de jogos de multiplicador, protagonizada por um avião de papel da Loss Airlines e o Comandante Urubaldo. |
-| **CPF Minado** | Grade de 25 casas com maletas douradas, boletos-bomba e o Jegue das InfoCC. |
-| **FaliTrade** | Simulação humorística de operações com ativos fictícios, gráficos e comentários do Mico Trader. |
+- Saldo virtual compartilhado entre os quatro jogos, com recargas gratuitas no **Caixa Eletrônico da Miséria**.
+- **Extrato da Desgraça** e relatórios de sessão para acompanhar os resultados.
+- Falas e reações dos mascotes, histórico de diálogos e o atendimento satírico **Reclame Aqui Não**.
+- Controles de música, efeitos sonoros e animações. O navegador armazena saldo, registros e preferências localmente.
 
-A plataforma ainda possui saldo global virtual, Caixa Eletrônico da Miséria para recargas gratuitas e fictícias, Extrato da Desgraça, relatórios de sessão, efeitos sonoros, histórico de falas e o Reclame Aqui Não.
-
-## Desenvolvimento com inteligência artificial
-
-A concepção, o direcionamento criativo, os pedidos de alterações e as decisões de humor foram conduzidos pelo autor, com **apoio extensivo de inteligência artificial (ChatGPT)** na programação, geração de imagens, criação de recursos sonoros, redação e revisão do projeto.
-
-Este repositório registra um experimento de criação assistida por IA. Não é apresentado como um sistema comercial, auditado ou pronto para operar apostas reais.
+No Fortune Vulture, a chance-alvo de lucro líquido começa em 72% e cai quatro pontos percentuais a cada rodada paga, até o piso de 8%. O código seleciona resultados para representar essa progressão, e o especial segue regras próprias. Essas probabilidades fazem parte da narrativa da simulação. Os outros jogos seguem regras próprias no navegador.
 
 ## Tecnologias
 
-- HTML, CSS e JavaScript (sem framework e sem dependências externas necessárias para executar o site).
-- Web APIs: Canvas, requestAnimationFrame, armazenamento local e áudio do navegador.
-- Imagens e áudios incluídos no projeto.
-- Testes automatizados com o test runner nativo do Node.js.
+- HTML, CSS e JavaScript sem frameworks.
+- Canvas e `requestAnimationFrame` para gráficos e animações, Web Audio API para som e `localStorage` para persistência.
+- Imagens, ícones e áudios versionados junto com o código.
+- Testes automatizados com o executor nativo do Node.js.
 
-## Executando localmente
+## Instalação e execução local
 
-Não há etapas de compilação nem instalação de pacotes. É recomendado servir os arquivos via HTTP, em vez de abrir diretamente o HTML.
-
-Com Python 3 instalado, abra um terminal na raiz do projeto:
+Você precisa de Git, Python 3 e um navegador moderno. Para executar os testes, instale também o Node.js 20 ou superior. O projeto dispensa instalação de pacotes e compilação.
 
 ```bash
-python -m http.server 8000 --directory dist
+git clone https://github.com/guisz-code/TudoNosso777.git
+cd TudoNosso777
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-No Windows, se o comando acima não funcionar:
+No Windows, se sua instalação do Python usa o inicializador `py`, rode:
 
 ```powershell
-py -m http.server 8000 --directory dist
+py -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Acesse [http://localhost:8000](http://localhost:8000) no navegador.
+Abra [http://127.0.0.1:8000](http://127.0.0.1:8000) no navegador. Use o servidor HTTP para carregar também os áudios, que a aplicação busca por requisições. Pressione `Ctrl+C` no terminal para parar o servidor.
 
-## Organização
+### Testes automatizados
 
-```text
-TudoNosso777/
-├── README.md
-├── .gitignore
-├── dist/
-│   ├── index.html
-│   ├── style.css
-│   ├── engine.js              # saldo e Fortune Vulture
-│   ├── app.js                 # interface e navegação
-│   ├── revoada.js
-│   ├── loss.js / sky.js       # Avião do Loss
-│   ├── mines.js / mines-engine.js
-│   ├── falitrade.js / fali-market.js / fali-chart.js
-│   ├── atm.js / wallet-sessions.js
-│   ├── sac.js
-│   ├── assets/                # imagens, marca e áudio
-│   └── symbols/
-└── tests/
-```
-
-Os demais arquivos JavaScript, CSS e imagens em `dist/` fazem parte da aplicação e devem ser mantidos juntos. A pasta `dist/` contém o código-fonte web executável, não apenas uma versão compilada.
-
-## Testes
-
-Com Node.js 20 ou superior instalado, execute na raiz:
+Na raiz do repositório, execute:
 
 ```bash
 node --test
 ```
 
-Os testes cobrem falas e histórico dos personagens, revelação das casas do CPF Minado, recargas, extrato e consistência do saldo.
+A suíte cobre diálogos e seus históricos, revelação das casas do CPF Minado, recargas, extrato, sessões e consistência do saldo.
 
-## Transparência e limitações
+## Estrutura do repositório
 
-- O saldo e os registros são armazenados no navegador; não há contas bancárias, carteira financeira, autenticação de jogadores ou servidor de pagamentos.
-- O Fortune Vulture usa uma lógica de demonstração narrativa: o alvo de probabilidade de lucro líquido começa em 72% e cai quatro pontos percentuais a cada rodada paga do jogo, até o piso de 8%. O código seleciona resultados para representar essa dinâmica, em vez de simular rolos com probabilidades fixas e independentes. O especial possui lógica própria. Não se trata de um mecanismo de jogo justo certificado nem de uma estimativa do retorno de casas reais.
-- As demais simulações utilizam suas próprias regras no cliente, acessíveis nos arquivos JavaScript.
-- As artes, os efeitos e os textos foram produzidos com assistência de IA. Não há auditoria independente de todos os recursos, direitos de terceiros ou da aplicação.
-- Os créditos não têm valor econômico. Não adapte o projeto para movimentar dinheiro real.
+```text
+TudoNosso777/
+├── dist/                     # Código-fonte e arquivos servidos pelo navegador
+│   ├── index.html            # Página inicial
+│   ├── app.js / engine.js    # Interface, saldo e Fortune Vulture
+│   ├── loss.js / sky.js      # Avião do Loss
+│   ├── mines*.js             # Interface e regras do CPF Minado
+│   ├── fali*.js              # FaliTrade, mercado e gráficos
+│   ├── revoada.js            # Especial do Fortune Vulture
+│   ├── atm.js               # Caixa Eletrônico da Miséria
+│   ├── wallet-sessions.js    # Extrato e sessões
+│   ├── assets/              # Áudios, marca e imagens dos jogos
+│   └── symbols/             # Símbolos do Fortune Vulture
+├── tests/                    # Testes automatizados
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
-## Autor e créditos
+## Autoria e uso de inteligência artificial
 
-Projeto idealizado por Gui SZ, desenvolvido com apoio de IA (ChatGPT).
+**Guilherme Vila Verde Barros de Souza (Gui SZ)** idealizou o projeto e conduziu o direcionamento criativo e as decisões de humor. O projeto recebeu auxílio amplo de inteligência artificial (ChatGPT) durante a criação e o desenvolvimento, incluindo programação, geração de imagens, criação de recursos sonoros, redação e revisão.
 
-O código deste projeto está disponível sob a [licença MIT](LICENSE), conforme a licença adotada no repositório. Direitos de terceiros sobre recursos gráficos, sons, nomes ou referências externas, quando existentes, não são concedidos por essa licença.
+## Licença
+
+O código está disponível sob a [licença MIT](LICENSE). Direitos de terceiros sobre imagens, sons, nomes ou referências externas, quando aplicáveis, seguem as respectivas licenças e autorizações.
