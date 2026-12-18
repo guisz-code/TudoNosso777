@@ -1,0 +1,14 @@
+# Configurações locais e credenciais
+.env
+.env.*
+!.env.example
+.openai/
+*.pem
+*.key
+# Arquivos gerados pelo ambiente
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

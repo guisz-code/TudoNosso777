@@ -1,0 +1,212 @@
+.mine-card.card{background:#12271f}
+.mine-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 26%}
+.mines-game{background:radial-gradient(ellipse at 35% 0,#244738,#101f1a 55%,#0a1511);color:#f1eee3}
+.mines-game>header{background:#10211a}
+.mine-page{max-width:1030px;margin:auto;padding:12px 0 26px}
+.mine-page nav{display:flex;justify-content:space-between}.mine-page button,.mine-page input,.mine-page select{min-height:42px}
+.mine-page nav button{padding:0 12px;border:1px solid #879b8055;border-radius:8px}
+.mine-intro{margin:22px 0 15px}.mine-intro small{letter-spacing:.16em;color:#d5c18a;font-weight:800}
+.mine-intro h1{font-size:clamp(29px,5vw,58px);letter-spacing:-.045em;margin:4px 0}.mine-intro em{color:#f4cd71}.mine-intro p{margin:0;color:#c8d8cb}
+.mine-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}
+.mine-desk,.mine-aside,.mine-report,.mine-record section{border:1px solid #788d7060;border-radius:16px;background:#111f19;padding:14px}
+.mine-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center}
+.mine-stats div{background:#1b3025;border-radius:8px;padding:8px 2px;color:#c2d2c5;font-size:clamp(10px,2.6vw,13px)}
+.mine-stats b{display:block;color:#ffde8d;font-size:clamp(12px,2.9vw,22px);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#mine-count{margin:10px 0 7px;color:#9cb4a6;font-size:12px}
+#mine-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1vw,9px)}
+#mine-grid button{display:grid;place-items:center;aspect-ratio:1.2;border:1px solid #658b71;border-radius:9px;background:linear-gradient(#304d3e,#21382c);box-shadow:inset 0 -3px #0b1b15aa;color:#a6c1ab;font-size:24px}
+#mine-grid button:enabled:hover{background:#43654e;border-color:#f4cd71}
+#mine-grid button.found{background:#28552c;color:#ffdf7b;border-color:#a7bd65}
+#mine-grid button.trap{background:#651e25;color:#ffb8b1;border-color:#ff8c81}
+#mine-grid button{position:relative;overflow:hidden}
+#mine-grid .mine-symbol{position:absolute;inset:0;width:100%;height:100%;padding:3px;object-fit:contain;display:block;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 2px #0006)}
+.mine-portrait{position:relative;overflow:hidden;border-radius:10px;background:#07140e}
+.mine-portrait img{width:100%;height:auto;aspect-ratio:1.75;object-fit:cover;object-position:center 25%;display:block}
+.mine-portrait>div{padding:8px 12px}.mine-portrait b{color:#ffde8d}.mine-portrait p{margin:4px 0;font-size:14px}
+#mine-field{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);padding:0;border:0;gap:8px;margin:12px 0;min-width:0}
+#mine-field label{min-width:0;font-size:12px;color:#c8d8cb}
+#mine-field input,#mine-field select{display:block;width:100%;margin-top:4px;background:#263b30;color:white;border:1px solid #64806c;border-radius:8px;padding:4px 8px;font-size:16px}
+.mine-action{width:100%;background:#f0cd77;color:#1c2519;font-weight:850;padding:8px;border-radius:8px}
+.mine-action:disabled{opacity:.5}.mine-page [hidden]{display:none!important}
+.mine-report{margin-top:14px;border-color:#b2bc6f}.mine-report h2,.mine-record h2{margin:0 0 8px}.mine-report p{margin:6px 0}.mine-report.blocked{background:#371e22;border-color:#c66e6d;color:#ffe1d8}
+.mine-report small{color:#ffc390;font-weight:850}.bankrupt .mine-desk{opacity:.55}.bankrupt .mine-portrait img{filter:grayscale(.8) brightness(.55)}
+.mine-record{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.mine-record h2{font-size:16px}.mine-record ul{padding:0;list-style:none;margin:0}.mine-record li{display:flex;justify-content:space-between;gap:5px;padding:5px 0;font-size:13px}.mine-record p{font-size:13px;margin:0}
+.mine-page footer{padding:12px 0;color:#abc3b4;font-size:12px}
+@media(prefers-reduced-motion:no-preference){
+ #mine-grid button:is(.found,.trap) .mine-symbol{animation:mine-reveal .28s ease-out both}
+ .mine-report:not([hidden]){animation:mine-reveal .28s ease-out both}
+ @keyframes mine-reveal{from{opacity:.4;transform:translateY(3px)}}
+}
+.mine-card small{color:#162337;background:#74edda}
+
+/* The existing portrait and controls remain separate from the grid. */
+.mine-portrait{
+ --jegue-edge:#d3b574;--jegue-accent:#fbe2a2;
+ border:1px solid var(--jegue-edge);border-radius:13px;background:#0b1711;
+ box-shadow:0 4px 16px #0003;transition:border-color .18s,background .18s;
+}
+.mine-portrait[data-mood=confiante]{--jegue-edge:#add48d;--jegue-accent:#c8ec9f}
+.mine-portrait[data-mood=desconfiado]{--jegue-edge:#f4c35e;--jegue-accent:#ffce75;background:#231d12}
+.mine-portrait[data-mood=irritado]{--jegue-edge:#ff876b;--jegue-accent:#ffb295;background:#2b1518;box-shadow:0 0 14px #ff755522}
+.mine-portrait[data-mood=constrangido]{--jegue-edge:#e6a86f;--jegue-accent:#ffca92;background:#211d16}
+.mine-portrait[data-mood=crise]{--jegue-edge:#eb9393;--jegue-accent:#ffc0b4;background:#2c171b}
+.mine-portrait>img{filter:saturate(.92);transition:filter .2s;aspect-ratio:1.85}
+.mine-portrait[data-mood=desconfiado] img{filter:saturate(.88) sepia(.12)}
+.mine-portrait[data-mood=irritado] img{filter:saturate(1.16) contrast(1.13)}
+.mine-portrait[data-mood=constrangido] img{filter:saturate(.78) brightness(.9)}
+.mine-portrait[data-mood=crise] img{filter:grayscale(.55) brightness(.82)}
+.mine-portrait>div.mine-dialogue{padding:9px 11px 12px;min-width:0}
+.mine-dialogue-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mine-dialogue-head b{font-size:15px;color:#f9dc95}
+.mine-dialogue-role{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:11px;color:#c2cbbf;margin:2px 0 6px}
+#mine-mood{background:#ffffff0c;border:1px solid var(--jegue-edge);border-radius:5px;padding:2px 6px;color:var(--jegue-accent);font-size:11px;font-weight:800}
+#mine-quote{font-size:clamp(16px,1.8vw,20px);line-height:1.28;font-weight:750;color:#fff7e7;margin:4px 0;overflow-wrap:anywhere;min-height:3.8em}
+#mine-quote strong{color:var(--jegue-accent);font-weight:950}
+.mine-bordao #mine-quote{font-weight:900}
+#mine-dialogue-open{width:30px;height:30px;min-height:30px;flex:0 0 30px;border:1px solid #d7b66d91;border-radius:8px;background:#d7b66d14;color:#f8d993}
+#mine-dialogue-open svg{width:18px;height:18px}
+.mine-speech-in #mine-quote{animation:jegue-speech .26s ease-out both}
+.mine-portrait[data-mood=irritado].mine-speech-in{animation:jegue-impact .3s ease-out both}
+@keyframes jegue-speech{from{opacity:.72;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@keyframes jegue-impact{0%{transform:translateX(0)}25%{transform:translateX(-2px)}55%{transform:translateX(2px)}100%{transform:translateX(0)}}
+#mine-dialogue-history{margin:auto;width:min(92vw,440px);max-height:min(82dvh,660px);overflow:auto;
+ background:#111f19;color:#fff7e7;border:1px solid #d3b574;border-radius:15px;padding:16px;box-shadow:0 8px 36px #0009}
+#mine-dialogue-history::backdrop{background:#06120dc4}
+.mine-dialogue-history-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mine-dialogue-history-head h2{font-size:20px;margin:0}
+.mine-dialogue-history-head button{width:40px;height:40px;min-height:40px;font-size:24px;border:1px solid #d3b574;border-radius:8px}
+#mine-dialogue-history>p{font-size:13px;color:#c2d2c5;margin:9px 0}
+#mine-dialogue-history ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+#mine-dialogue-history li{padding:10px 11px;border:1px solid #697f68;border-radius:8px;background:#0e1913}
+#mine-dialogue-history li small{font-size:12px;letter-spacing:0;color:#ffda8b}
+#mine-dialogue-history li p{margin:4px 0 0;font-size:16px;line-height:1.35;font-weight:700}
+/* Compact portrait-first layout. Content remains in the normal document flow
+   so long dialogue, large balances and small viewports never get clipped. */
+@media(max-width:690px){
+ .mines-game main.wrap{width:min(640px,calc(100% - 16px));min-width:0}
+ .mine-page{padding:5px 0 20px}
+ .mine-page nav{gap:8px}
+ .mine-page nav button{min-height:32px;padding:0 10px;font-size:13px}
+ .mine-intro{margin:6px 0 9px}
+ .mine-intro small{font-size:10px;letter-spacing:.07em;line-height:1.2}
+ .mine-intro h1{font-size:clamp(22px,6vw,32px);line-height:1.08;margin:3px 0}
+ .mine-intro p{font-size:13px;line-height:1.25}
+ .mine-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:'portrait' 'desk' 'controls';gap:7px}
+ .mine-aside{display:contents}
+ .mine-portrait{grid-area:portrait;display:grid;grid-template-columns:50px minmax(0,1fr);gap:4px 9px;align-items:center;padding:7px 9px;min-height:0;overflow:visible}
+ .mine-portrait>img{grid-column:1;grid-row:1 / span 2;width:50px;height:50px;object-fit:cover;object-position:48% 22%;aspect-ratio:1;border-radius:8px;margin:0}
+ .mine-portrait>div.mine-dialogue{display:contents}
+ .mine-dialogue-head{grid-column:2;grid-row:1;min-width:0;gap:4px}
+ .mine-dialogue-head b{font-size:14px;line-height:1.2}
+ .mine-dialogue-role{grid-column:2;grid-row:2;font-size:11px;line-height:1.2;gap:3px 5px;margin:0;min-width:0}
+ #mine-mood{font-size:10px;padding:1px 4px;white-space:nowrap}
+ #mine-quote{grid-column:1 / -1;grid-row:3;font-size:15px;min-height:2.55em;line-height:1.28;margin:2px 0 0;overflow-wrap:anywhere}
+ #mine-dialogue-open{width:34px;height:32px;min-height:32px;flex:0 0 34px}
+ .mine-desk{grid-area:desk;padding:7px;border-radius:12px;min-width:0}
+ .mine-stats{gap:4px}
+ .mine-stats div{padding:5px 3px;font-size:11px;line-height:1.2;min-width:0}
+ .mine-stats b{font-size:clamp(13px,3.6vw,19px);line-height:1.2;margin-top:3px}
+ #mine-count{margin:5px 0;color:#b7cbbc;font-size:11px;line-height:1.25}
+ #mine-grid{gap:4px}
+ #mine-grid button{width:100%;min-width:0;min-height:40px;height:clamp(40px,6.1svh,60px);aspect-ratio:auto;font-size:20px;border-radius:7px}
+ #mine-grid .mine-symbol{padding:1px 2px}
+ .mine-controls{grid-area:controls;border:1px solid #788d7060;border-radius:12px;background:#111f19;padding:7px;min-width:0}
+ #mine-field{grid-template-columns:minmax(0,.65fr) minmax(0,1fr);margin:0 0 6px;gap:7px}
+ #mine-field label{letter-spacing:0;font-size:12px;line-height:1.2}
+ #mine-field input,#mine-field select{min-height:40px;margin-top:3px;padding:4px 6px;min-width:0;font-size:16px}
+ #mine-field select{font-size:14px}
+ .mine-page .mine-action{min-height:44px}
+ /* The active amount and difficulty are shown above the grid. No need for a
+    second, disabled form to occupy the available playing area. */
+ .mine-page.is-round-active #mine-field{display:none}
+ .mine-record{grid-template-columns:minmax(0,1fr);gap:7px;margin-top:10px}
+ .mine-record section,.mine-report{padding:10px;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+ .mine-record li b{white-space:normal;text-align:right;overflow-wrap:anywhere}
+ .mine-report h2{display:block;font-size:19px}
+ .mine-page footer{line-height:1.4}
+ #mine-dialogue-history{max-width:calc(100vw - 20px)}
+}
+@media(max-width:480px){
+ /* Keep logo, demo identification, global wallet and audio visible even
+    when the restart control is present. */
+ .mines-game>header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;height:auto;min-height:57px;gap:2px 5px;padding:5px 0;width:calc(100% - 14px)}
+ .mines-game>header #home{grid-column:1;grid-row:1;justify-self:start;min-width:0;font-size:clamp(12px,3.7vw,16px);gap:3px}
+ .mines-game>header #home img{width:19px;height:19px}
+ .mines-game>header small{grid-column:1;grid-row:2;justify-self:start;padding:2px 5px;font-size:9px;line-height:1.1}
+ .mines-game>header .wallet-controls{grid-column:2;grid-row:1 / span 2;margin:0;min-width:0;gap:3px}
+ .mines-game>header .wallet-controls #wallet{font-size:clamp(11px,3.3vw,14px);padding:6px 5px;white-space:normal;overflow-wrap:anywhere;max-width:42vw;min-width:0;text-align:center}
+ .mines-game>header .wallet-controls #wallet svg{display:none}
+ .mines-game>header #open-atm{width:30px;height:32px;flex-shrink:0}
+ .mines-game>header #sound{grid-column:3;grid-row:1 / span 2;min-height:34px;min-width:32px;padding:5px}
+ .mines-game>header .wrap:has(#restart-nav:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto auto}
+ .mines-game>header .wrap:has(#restart-nav:not([hidden])) #home img{display:none}
+ .mines-game>header #restart-nav:not([hidden]){grid-column:4;grid-row:1 / span 2;min-width:30px;min-height:32px;padding:5px}
+}
+@media(max-width:355px){
+ .mine-portrait{grid-template-columns:43px minmax(0,1fr);padding:6px 8px;gap:3px 7px}
+ .mine-portrait>img{width:43px;height:45px}
+ #mine-quote{font-size:14px}
+ .mine-intro small{font-size:9px}
+ .mine-intro h1{font-size:21px}
+ .mines-game>header #home img{display:none}
+}
+@media(max-width:690px) and (max-height:700px){
+ .mine-intro{margin:4px 0 6px}
+ .mine-page nav button{min-height:30px}
+ .mine-layout{gap:5px}
+ #mine-grid button{height:clamp(38px,5.85svh,44px);min-height:38px}
+ .mine-controls,.mine-desk{padding:6px}
+}
+@media(prefers-reduced-motion:reduce){.mine-speech-in #mine-quote,.mine-portrait[data-mood=irritado].mine-speech-in{animation:none}}
+
+@media(max-width:690px){
+ /* Keep navigation compact without losing the accessible button labels. */
+ .mine-page{position:relative}
+ .mine-page nav{position:absolute;inset:17px 0 auto;pointer-events:none;z-index:1}
+ .mine-page nav button{pointer-events:auto;flex:0 0 30px;width:30px;height:30px;min-height:30px;padding:0;font-size:0}
+ .mine-page nav button::before{font-size:22px;line-height:1}
+ #mine-back::before{content:'‹'}
+ #mine-info::before{content:'i';font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:18px}
+ .mine-intro{text-align:center;margin:0 0 7px}
+ .mine-intro h1{margin:4px 34px 3px;font-size:clamp(18px,5.15vw,29px);line-height:1.15}
+ .mine-intro small{display:block}
+ .mine-intro p{font-size:12px;line-height:1.2}
+ .mine-portrait{padding:6px 8px;gap:3px 8px}
+ #mine-dialogue-open{width:32px;height:28px;min-height:28px;flex-basis:32px}
+ #mine-quote{min-height:0}
+}
+@media(max-width:690px) and (max-height:720px){
+ /* Before a round, put the setup first. During a round, show the whole grid
+    followed by the redeem button, without the now-disabled fields. */
+ .mine-page:not(.is-round-active):not(.bankrupt) .mine-layout{grid-template-areas:'portrait' 'controls' 'desk'}
+ .mine-page.is-round-active .mine-layout{grid-template-areas:'portrait' 'desk' 'controls'}
+ .mine-intro{margin-bottom:5px}
+ .mine-intro h1{font-size:clamp(17px,5.1vw,24px);margin-inline:32px}
+ .mine-portrait{grid-template-columns:43px minmax(0,1fr)}
+ .mine-portrait>img{width:43px;height:43px}
+ .mine-dialogue-role{font-size:10px}
+ #mine-quote{font-size:14px;line-height:1.25}
+ .mine-stats div{padding-block:4px}
+ #mine-count{margin:4px 0}
+ #mine-grid{gap:3px}
+}
+
+@media(max-width:355px) and (max-height:620px){
+ .mine-portrait{grid-template-columns:34px minmax(0,1fr);gap:2px 6px}
+ .mine-portrait>img{grid-row:1;width:34px;height:34px}
+ .mine-dialogue-role{grid-column:1 / -1;gap:2px 5px}
+ #mine-quote{margin-top:1px}
+ #mine-grid button{min-height:35px;height:35px}
+ .mine-desk,.mine-controls{padding:5px}
+ .mine-page .mine-action{min-height:42px;padding:6px}
+}
+
+/* Final round board: chosen cells keep their full-bright symbols and a
+   gold outline; the saved but unchosen contents are visible without implying a reward. */
+#mine-grid button.mine-selected{border:2px solid #ffda78;box-shadow:inset 0 0 0 1px #ffda7850, inset 0 0 18px #f6c96132,0 0 7px #f4cc5540;background:linear-gradient(#3e6638,#28552c)}
+#mine-grid button.mine-unselected{border-color:#52705b;background:#1c3328;box-shadow:inset 0 -2px #0b1b1555}
+#mine-grid button.mine-unselected.trap{background:#3b2024;border-color:#77444a}
+#mine-grid button.mine-unselected .mine-symbol{opacity:.57;filter:saturate(.78) brightness(.88)}
+
+#mine-grid button.mine-selected.trap{border-color:#ff897b;background:linear-gradient(#862e32,#53171e);box-shadow:inset 0 0 0 1px #ffd4c45c,inset 0 0 18px #ff746c48,0 0 8px #ff71665c}
+.bankrupt .mine-desk:has(.mine-selected){opacity:1}

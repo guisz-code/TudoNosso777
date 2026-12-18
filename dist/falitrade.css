@@ -1,0 +1,218 @@
+.fali-card.card{background:#131c29}.fali-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%}.fali-card small{background:#74edda;color:#162337}
+.fali-game{background:#0b0f14;color:#f5f5f5}.fali-game>header{background:#0f1621}.fali-game>.wrap,.fali-game>header>.wrap{width:min(1440px,calc(100% - 32px))}
+#fali-terminal{--panel:#131c29;--edge:#2a3a4f;--muted:#afbed0;--green:#00d084;--red:#ff4057;padding:14px 0 24px;color-scheme:dark;font-family:system-ui,sans-serif}
+.fali-top,.fali-heading,.fali-market-head,.fali-chart-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fali-top button,.fali-chart-actions button,.fali-secondary{border:1px solid #42536a;border-radius:8px;min-height:40px;padding:4px 10px;background:#1a283c;color:#f5f5f5}
+.fali-heading{margin-bottom:12px}.fali-clock{color:#b5c9df;font-size:11px;letter-spacing:.13em;font-weight:750}
+.fali-title h1{margin:0;font-size:clamp(1.65rem,4vw,2.7rem);letter-spacing:-.067em;line-height:1.08}
+.fali-title h1 svg{width:.78em;height:.78em;margin-right:8px;color:#ff4057;vertical-align:baseline}
+.fali-title h1 strong{color:#00d084}.fali-title p{color:var(--muted);margin:5px 0 0}
+.fali-clock{text-align:right;margin-left:auto}.fali-clock time{display:block;margin-top:4px;font-size:18px;letter-spacing:.02em}
+.fali-layout{display:grid;grid-template-columns:clamp(205px,17vw,248px) minmax(0,1fr) clamp(268px,24vw,340px);gap:12px;align-items:start}
+.fali-panel{min-width:0;background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:12px}
+.fali-panel h2{font-size:16px;margin:0 0 8px}.fali-panel h2 small{font-size:9px;color:var(--muted);letter-spacing:0}
+.fali-panel ul{padding:0;margin:0;list-style:none}.fali-panel li{margin:0}
+.fali-markets li+li{border-top:1px solid #27374b}.fali-markets button{display:flex;width:100%;min-height:52px;justify-content:start;text-align:left;gap:6px}.fali-markets img{flex-shrink:0}.fali-markets button>span { min-width:0; overflow-wrap:anywhere; }
+.fali-markets b,.fali-markets strong{font-size:12px}.fali-markets button strong{text-align:right;margin-left:auto;max-width:68px}
+.fali-markets small{display:block;letter-spacing:.08em;color:var(--muted);font-size:9px}
+#fali-terminal [data-tone=win]{color:#53e8a9}#fali-terminal [data-tone=loss]{color:#ff8591}
+.fali-symbol{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;margin-bottom:8px}.fali-symbol span{flex-shrink:0}.fali-symbol select{min-width:0}
+#fali-terminal select,#fali-terminal input{width:100%;min-height:40px;background:#0c1420;color:#f5f5f5;border:1px solid #42536a;border-radius:7px;padding:6px 8px;font:inherit;font-size:16px}
+.fali-market-head{justify-content:flex-start;gap:7px}.fali-market-head img{width:36px;height:36px;flex-shrink:0}.fali-market-head>div{min-width:0}.fali-market-head h2{overflow-wrap:anywhere}.fali-market-head h2{margin:0}.fali-market-head p{font-size:12px;color:var(--muted);margin:3px 0}.fali-market-head>b{color:#71e5bc;font-size:clamp(13px,2vw,19px);margin-left:auto;text-align:right;white-space:nowrap}
+#fali-chart{display:block;width:100%;height:clamp(230px,44svh,540px);border:1px solid #293a50;border-radius:7px;background:#0c1420;margin:9px 0}
+.fali-chart-actions{justify-content:flex-start;gap:5px;flex-wrap:wrap}.fali-chart-actions button{min-width:40px;min-height:40px}.fali-chart-actions span{margin-left:auto;color:var(--muted);font-size:10px;white-space:nowrap}
+.fali-order-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.fali-order-head h2{margin:0;line-height:1.2}
+#fali-countdown{font-size:12px;color:#eed287;white-space:nowrap;font-variant-numeric:tabular-nums}
+#fali-status,#fali-message{color:var(--muted);font-size:13px;margin:5px 0 8px;line-height:1.3}
+#fali-status[data-ready=true],#fali-message:empty{display:none}
+.fali-order:not([data-active=true]) .fali-entry{display:none}
+.fali-fields,.fali-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.fali-buttons{margin-top:8px}.fali-fields label{color:var(--muted);font-size:11px;min-width:0}.fali-fields input,.fali-fields select{margin-top:4px}
+.fali-numbers{font-size:12px;margin:9px 0}.fali-numbers>div{display:flex;justify-content:space-between;gap:7px;padding:4px 0}.fali-numbers dt{color:var(--muted)}.fali-numbers dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fali-buttons button{min-height:46px;border-radius:7px;font-size:13px;font-weight:850;color:#0a1312;background:#20d897;padding:4px}
+.fali-buttons button+button{background:#ff5c72;color:#201016}.fali-buttons button:disabled{opacity:.6}.fali-buttons button[aria-pressed=true]{outline:2px solid #fff;outline-offset:1px}
+#fali-portrait{margin:12px 0 0;display:flex;gap:9px;align-items:center;background:#0b131e;border-radius:9px;overflow:hidden}
+#fali-portrait img{width:66px;height:74px;object-fit:cover;transform-origin:bottom}
+#fali-portrait figcaption{padding:6px 6px 6px 0;font-size:12px}#fali-portrait strong{color:#e1c365}#fali-portrait p{margin:3px 0}
+.fali-extras{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fali-extras summary{font-weight:750;cursor:pointer}.fali-extras small{color:var(--muted)}.fali-extras p,.fali-extras li,.fali-extras ol,.fali-event{font-size:13px;line-height:1.5}.fali-extras li{padding:4px 0}
+#fali-history li,#fali-awards li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border-bottom:1px solid #303d50}
+.fali-event{border-left:2px solid #d4af37;padding-left:8px;color:#e7cd82}.fali-event svg{display:none;width:45px;height:25px;margin-left:4px;vertical-align:middle}.fali-event:has([data-car=true]) svg{display:inline-block}
+#fali-terminal footer{color:var(--muted);font-size:12px;margin-top:14px}
+.fali-dialog{margin:auto;width:min(680px,93%);max-height:85dvh;overflow:auto;padding:20px;border-radius:14px;background:#141f2e;color:#fff;border:1px solid #51647d}.fali-dialog::backdrop{background:#020811dc}
+.fali-dialog p{line-height:1.5}.fali-dialog h2{display:block;margin:0}.fali-dialog form{margin-top:14px}
+.fali-report-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fali-report-grid div{background:#202e42;padding:7px;border-radius:7px}.fali-report-grid dt{font-size:11px;color:#c1cddd}.fali-report-grid dd{margin:3px 0 0;font-weight:800;overflow-wrap:anywhere}
+#fali-report-body>svg{display:block;width:100%;height:100px;background:#0c1420}
+.fali-stamp{display:inline-block;border:3px double #ff6579;color:#ff6579;padding:6px 10px;letter-spacing:.07em;font-weight:900;margin-bottom:9px;transform:rotate(-3deg)}
+.fali-graduated img{float:left;width:76px;height:76px;margin-right:10px;border-radius:8px}.fali-graduated{min-height:80px;margin-top:13px;color:#f3d278}
+@media(max-width:1060px){
+ .fali-layout{grid-template-columns:minmax(0,1fr) minmax(242px,34%)}
+ .fali-markets{display:none}
+}
+@media(max-width:640px){
+ .fali-game>.wrap{width:calc(100% - 16px)}
+ .fali-game>header>.wrap{width:calc(100% - 12px);height:52px}
+ #fali-terminal{padding-top:8px}
+ .fali-heading{gap:5px;margin-bottom:7px}
+ .fali-title h1{font-size:clamp(1.35rem,5.8vw,1.85rem);white-space:nowrap}
+ .fali-title h1 svg{margin-right:4px}
+ .fali-title p,.fali-clock,.fali-top button span{display:none}
+ .fali-top{gap:4px}
+ .fali-top button{min-height:44px;padding:3px 8px;font-size:.83rem}
+ .fali-layout,.fali-extras{grid-template-columns:minmax(0,1fr);gap:7px}
+ .fali-panel{padding:8px}
+ .fali-symbol{margin-bottom:4px}
+ .fali-symbol select{min-height:40px}
+ .fali-market-head img{width:26px;height:26px}
+ .fali-market-head h2{font-size:.89rem;line-height:1.2}
+ .fali-market-head p{display:none}
+ #fali-chart{height:clamp(116px,calc(49svh - 159px),280px);margin:5px 0}
+ .fali-chart-actions{flex-wrap:nowrap;gap:4px}
+ .fali-chart-actions button{min-width:44px;min-height:44px;padding-inline:7px}
+ .fali-order-head{margin-bottom:5px}
+ .fali-fields input,.fali-fields select{margin-top:2px;min-height:40px}
+ .fali-buttons{margin-top:6px}
+ .fali-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border-top:1px solid var(--edge);padding-top:6px}
+ .fali-numbers>div{display:flex;flex-direction:column;justify-content:space-between;gap:2px;padding:2px 3px}
+ .fali-numbers dd{text-align:left;font-size:13px}
+ .fali-numbers dt{font-size:11px;line-height:1.2}
+ .fali-report-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+ .fali-chart-actions span{display:none}
+ .fali-game>header>.wrap{gap:4px}
+ .fali-game>header #wallet{font-size:12px}
+}
+@media(min-width:641px) and (max-height:540px){
+ #fali-chart{height:clamp(140px,40svh,216px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #fali-portrait img{animation:fali-breathe 3.2s ease-in-out infinite alternate}
+ #fali-portrait[data-reaction=win] img{animation:fali-nod .45s ease both,fali-breathe 3.2s .45s ease-in-out infinite alternate}
+ .fali-stamp{animation:fali-stamp .28s ease-out both}
+ .fali-event:has([data-car=true]) svg{animation:fali-tow 1.9s ease both}
+ @keyframes fali-breathe{to{transform:translateY(-2px) rotate(1.5deg) scale(1.035)}}
+ @keyframes fali-nod{50%{transform:translateY(-4px) rotate(-4deg)}}
+ @keyframes fali-stamp{from{transform:scale(1.25) rotate(-3deg);opacity:0}}
+ @keyframes fali-tow{from{transform:translateX(-9px)}to{transform:translateX(12px);opacity:.65}}
+}
+.fali-bankruptcy-portraits{position:relative;float:left;width:102px;height:102px;margin-right:10px;border-radius:8px;overflow:hidden}
+.fali-graduated:after{content:"";display:block;clear:both}
+.fali-graduated .fali-bankruptcy-portraits img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+@media(prefers-reduced-motion:no-preference){
+ .fali-bankruptcy-portraits img+img{animation:fali-reveal .45s .5s both}
+ @keyframes fali-reveal{from{opacity:0}to{opacity:1}}
+}
+
+/* Keep the demo notice visible and let the expanded dialogue wrap naturally. */
+.fali-title{min-width:0}
+#fali-portrait img{flex-shrink:0}
+#fali-portrait figcaption{min-width:0;overflow-wrap:anywhere}
+.fali-extras,.fali-dialog,.fali-market-head p{overflow-wrap:anywhere}
+@media(max-width:640px){
+ .fali-heading{flex-wrap:wrap}
+ .fali-title{flex:1 1 150px}
+ .fali-title p{display:block;font-size:12px;line-height:1.35}
+ .fali-market-head p{display:block;line-height:1.3}
+ .fali-game header .wrap>small{min-width:0;text-align:center;line-height:1.2}
+}
+
+/* The dialogue is a first-class panel: above the chart and the order controls. */
+.fali-layout{grid-template-areas:"markets portrait portrait" "markets graph order";gap:10px;align-items:start}
+.fali-markets{grid-area:markets}
+.fali-graph{grid-area:graph}
+.fali-order{grid-area:order}
+#fali-portrait{
+ grid-area:portrait;--mico-accent:#e5bf70;--mico-outline:#8b713b;
+ margin:0;padding:8px;display:grid;grid-template-columns:clamp(100px,12vw,154px) minmax(0,1fr);
+ align-items:center;gap:14px;min-width:0;overflow:visible;
+ border:1px solid var(--mico-outline);border-radius:14px;
+ background:linear-gradient(115deg,#201e1b,#101b28 68%);box-shadow:0 4px 18px #0003;
+}
+#fali-portrait[data-reaction=win]{--mico-accent:#96d7b4;--mico-outline:#539b76}
+#fali-portrait[data-reaction=loss]{--mico-accent:#ffab98;--mico-outline:#a56b61}
+#fali-portrait[data-reaction=tie]{--mico-accent:#d8ccab}
+.fali-portrait-art{border-radius:10px;overflow:hidden;aspect-ratio:1.35;background:#0b131e}
+#fali-portrait .fali-portrait-art img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 30%;border-radius:0}
+#fali-portrait figcaption{padding:3px 8px 3px 0;min-width:0;width:100%}
+.fali-dialogue-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+#fali-portrait strong{color:var(--mico-accent);font-size:15px;font-weight:800}
+#fali-dialogue-open{flex:0 0 40px;width:40px;height:40px;border:1px solid var(--mico-outline);border-radius:9px;color:var(--mico-accent);background:#ffffff0a}
+#fali-dialogue-open svg{width:21px;height:21px}
+#fali-quote{font-size:clamp(16px,1.55vw,21px);font-weight:750;line-height:1.35;overflow-wrap:anywhere;min-height:2.7em;margin:0!important;color:#f5f0e6}
+#fali-dialogue-history{width:min(92vw,480px);max-height:82dvh;padding:16px}
+.fali-history-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fali-history-head h2{font-size:20px;margin:0}
+.fali-history-head form{margin:0}
+.fali-history-head button{width:40px;height:40px;border-radius:8px;border:1px solid #637083;font-size:24px}
+#fali-dialogue-history>p{color:#b2bed0;font-size:14px;margin:9px 0}
+#fali-dialogue-list{list-style:none;display:grid;gap:8px;padding:0;margin:0}
+#fali-dialogue-list li{padding:10px 12px;background:#101925;border:1px solid #39485c;border-radius:8px;overflow-wrap:anywhere}
+#fali-dialogue-list small{font-size:12px;color:#e5bf70;letter-spacing:0}
+#fali-dialogue-list p{font-weight:650;font-size:16px;line-height:1.4;margin:4px 0 0}
+.fali-chart-actions{flex-wrap:wrap}
+#fali-chart{height:clamp(190px,35svh,450px)}
+.fali-fields label,.fali-numbers dt{letter-spacing:0}
+.fali-graduated .fali-bankruptcy-portraits{width:clamp(100px,26vw,155px);height:clamp(100px,26vw,155px)}
+@media(prefers-reduced-motion:no-preference){
+ .fali-speech-in #fali-quote{animation:fali-quote-in .24s ease-out both}
+ @keyframes fali-quote-in{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:1060px){
+ .fali-layout{grid-template-areas:"portrait portrait" "graph order"}
+}
+@media(max-width:700px){
+ .fali-game>.wrap{width:calc(100% - 16px)}
+ #fali-terminal{padding:7px 0 18px}
+ .fali-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"portrait" "graph" "order";gap:7px}
+ .fali-heading{gap:4px;margin-bottom:7px;align-items:center;flex-wrap:wrap}
+ .fali-title{flex:1 1 150px}
+ .fali-title h1{font-size:clamp(21px,5.3vw,30px)}
+ .fali-title p{font-size:12px;line-height:1.25;margin:3px 0 0}
+ .fali-clock{display:none}
+ .fali-top{gap:4px}
+ .fali-top button{min-height:38px;padding:3px 8px;font-size:13px}
+ .fali-top button span{display:none}
+ #fali-portrait{grid-template-columns:84px minmax(0,1fr);padding:7px;gap:9px}
+ .fali-portrait-art{aspect-ratio:1}
+ #fali-portrait figcaption{padding:0;display:contents}
+ #fali-portrait .fali-portrait-art{grid-column:1;grid-row:1 / span 2;align-self:center}
+ .fali-dialogue-head{grid-column:2;grid-row:1;margin:0}
+ #fali-portrait strong{font-size:14px}
+ #fali-dialogue-open{width:34px;height:34px;flex-basis:34px}
+ #fali-quote{grid-column:2;grid-row:2;font-size:15px;line-height:1.3;min-height:0}
+ #fali-chart{height:clamp(108px,calc(33svh - 90px),220px);margin:5px 0}
+ .fali-chart-actions button{min-width:40px;min-height:38px}
+ .fali-market-head p{font-size:12px}
+ .fali-panel{padding:8px}
+ .fali-fields label{font-size:12px}
+ .fali-extras{grid-template-columns:minmax(0,1fr)}
+ .fali-numbers{margin:6px 0}
+ .fali-numbers dt{font-size:12px}
+ .fali-dialog{max-width:calc(100vw - 20px)}
+}
+@media(max-width:480px){
+ .fali-game>header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;height:auto;min-height:57px;gap:3px 5px;padding:5px 0;width:calc(100% - 14px)}
+ .fali-game>header #home{grid-column:1;grid-row:1;justify-self:start;min-width:0;font-size:clamp(12px,3.7vw,16px);gap:3px}
+ .fali-game>header #home img{width:19px;height:19px}
+ .fali-game>header .wrap>small{grid-column:1;grid-row:2;justify-self:start;padding:2px 5px;font-size:9px;line-height:1.1;text-align:left}
+ .fali-game>header .wallet-controls{grid-column:2;grid-row:1 / span 2;margin:0;min-width:0;gap:3px}
+ .fali-game>header .wallet-controls #wallet{font-size:clamp(11px,3.3vw,14px);padding:6px 5px;white-space:normal;overflow-wrap:anywhere;max-width:40vw;min-width:0;text-align:center}
+ .fali-game>header #wallet svg{display:none}
+ .fali-game>header #open-atm{width:30px;height:32px;flex-shrink:0}
+ .fali-game>header #sound{grid-column:3;grid-row:1 / span 2;min-height:34px;min-width:32px;padding:5px}
+ .fali-game>header .wrap:has(#restart-nav:not([hidden])){grid-template-columns:minmax(0,1fr) auto auto auto}
+ .fali-game>header .wrap:has(#restart-nav:not([hidden])) #home img{display:none}
+ .fali-game>header #restart-nav:not([hidden]){grid-column:4;grid-row:1 / span 2;min-width:30px;min-height:32px;padding:5px}
+}
+@media(max-width:370px){
+ #fali-portrait{grid-template-columns:65px minmax(0,1fr);gap:6px}
+ #fali-quote{font-size:14px;line-height:1.3}
+ .fali-chart-actions{gap:3px}
+ .fali-chart-actions button{min-width:36px;padding-inline:5px}
+ .fali-game>header #home img{display:none}
+}
+/* Upper-body framing shows the new robe, sunglasses and glass in the speech card. */
+.fali-portrait-art{position:relative}
+#fali-portrait .fali-portrait-art img{position:absolute;top:0;left:-17%;width:134%;max-width:none;height:auto;object-fit:initial;transform-origin:50% 15%}
+@media(max-width:480px){.fali-game>header #home,.mines-game>header #home{grid-row:1 / span 2}}

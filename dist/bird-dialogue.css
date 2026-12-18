@@ -1,0 +1,112 @@
+/* The speech bubble occupies its own space between portrait and reels. */
+.playing .machine { max-width:540px; }
+.machine #quote, .imperial .machine #quote {
+ --speech-edge:#dcb45c;
+ position:relative;
+ isolation:isolate;
+ margin:3px 0 0;
+ padding:5px 12px 10px;
+ color:#fff5dc;
+ border:2px solid var(--speech-edge);
+ border-radius:14px;
+ background:linear-gradient(145deg,#28132f,#130c21 80%);
+ box-shadow:0 4px 15px #0703129c,inset 0 0 12px #e4b85b13;
+ text-align:left;
+ font-weight:800;
+}
+.imperial .machine #quote {
+ --speech-edge:#ffe29a;
+ background:linear-gradient(145deg,#48172d,#200a13);
+ box-shadow:0 4px 15px #1b030b80,inset 0 0 18px #d8a23a1e;
+}
+.machine #quote::before {
+ content:"";
+ position:absolute;
+ z-index:-1;
+ width:13px;
+ height:13px;
+ right:20%;
+ top:-8px;
+ border-left:2px solid var(--speech-edge);
+ border-top:2px solid var(--speech-edge);
+ background:#28132f;
+ transform:rotate(45deg);
+ border-radius:2px 0 0 0;
+}
+.imperial .machine #quote::before { right:calc(50% - 7px);background:#48172d; }
+.bird-caption { display:flex;align-items:center;gap:8px;min-width:0; }
+.bird-caption>span:first-child { color:#edc778;font-size:12px;font-weight:900;letter-spacing:.12em; }
+#quote[data-waiting=true] .bird-caption>span:first-child::after {content:" · ANTERIOR";letter-spacing:0;font-size:10px}
+#bird-outcome { color:#e1c9b2;font-size:12px;font-weight:700;margin-left:auto;text-align:right;font-variant-numeric:tabular-nums; }
+#bird-outcome[data-tone=win]{color:#8ce6aa}
+#bird-outcome[data-tone=loss]{color:#ffb0a2}
+#bird-history-open {
+ width:32px;height:32px;flex:0 0 32px;
+ border:1px solid #e4c078a1;border-radius:8px;color:#ffdda1;background:#d9a74216;
+}
+#bird-history-open svg {width:19px;height:19px}
+#bird-line {
+ margin:3px 0 0;min-height:2.45em;font-size:clamp(16px,4.2vw,20px);
+ line-height:1.24;font-weight:800;overflow-wrap:anywhere;letter-spacing:-.012em;
+}
+#bird-line strong,#bird-history li strong,.bird-final p strong {color:#ffdb78;font-weight:900}
+#quote[data-category=loss] #bird-line strong,#quote[data-category=zero] #bird-line strong {color:#ffac83}
+#quote.bird-enter {animation:bird-speech-in .32s ease-out both}
+@keyframes bird-speech-in {
+ 0% {transform:scale(.985);box-shadow:0 4px 15px #0703129c}
+ 48% {transform:scale(1.008);box-shadow:0 0 15px #f6ce707a}
+ 100% {transform:scale(1);box-shadow:0 4px 15px #0703129c}
+}
+.bird-final {background:#170d28;border:1px solid #d9a34b;border-radius:12px;padding:12px;margin:10px 0}
+.bird-final>strong {color:#ffe2a1;font:900 clamp(17px,4.4vw,23px)/1.25 Arial,sans-serif;display:block}
+.bird-final p {margin:8px auto 0;font-size:16px;color:#fbe8d4}
+#bird-history {margin:auto;width:min(92vw,440px);max-height:min(82dvh,660px);overflow:auto;background:#22102e;color:#fff5dc;border:1px solid #e3b963;border-radius:16px;padding:16px;box-shadow:0 12px 40px #0009}
+#bird-history::backdrop {background:#0c0415c9}
+.bird-history-head {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bird-history-head h2 {margin:0;font-size:20px}
+.bird-history-head button {width:40px;height:40px;font-size:25px;border:1px solid #d9ad57;border-radius:9px}
+#bird-history>p {margin:8px 0;font-size:13px;color:#d5c3ac}
+#bird-history ol {list-style:none;margin:0;padding:0;display:grid;gap:7px}
+#bird-history li {padding:9px 11px;border:1px solid #6c4c54;background:#170b20;border-radius:9px}
+#bird-history li small {color:#edc778;letter-spacing:0;font-size:12px}
+#bird-history li p {margin:4px 0 0;font-size:16px;line-height:1.35;font-weight:700}
+#bird-history li:first-child {border-color:#d7b05e}
+@media (min-width:721px) {
+ .playing .machine .stage {height:clamp(100px,17svh,160px)}
+ .playing .machine #grid .reel {height:clamp(52px,calc((100svh - 460px)/3),105px)}
+}
+@media (max-width:720px) {
+ .playing .machine {max-width:480px}
+ .playing .machine .stage {height:clamp(70px,14svh,132px)}
+ .playing .machine #grid .reel {height:clamp(44px,calc((100svh - 446px)/3),96px)}
+ .machine #quote,.imperial .machine #quote {padding:4px 9px 8px}
+ #bird-line {font-size:clamp(16px,4.25vw,19px);min-height:2.5em}
+ #bird-history-open {width:32px;height:30px}
+}
+@media (max-width:420px) {
+ .playing:not(.imperial) .machine .bar {position:relative;display:block;margin:6px 0}
+ .playing:not(.imperial) .machine .bar>div:first-child {text-align:left}
+ .playing:not(.imperial) .machine .bar>div:last-child {position:absolute;right:0;top:0;white-space:nowrap;font-size:11px}
+ .playing:not(.imperial) .machine #prize {display:inline;margin:0 0 0 4px;font-size:13px}
+ .playing .machine .step {justify-content:space-between;margin-top:5px;gap:4px}
+ .playing .machine .step button {min-width:29px;padding-inline:3px}
+ .playing .machine #stake {min-width:55px;text-align:center}
+ .imperial .machine .treasury {grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:5px;font-size:10px;line-height:1.2}
+ .imperial .machine .treasury div {border-right:1px solid #dcb35a44}
+ .imperial .machine .treasury div:last-child {border-right:0}
+ .imperial .machine .treasury b {font-size:13px;margin-top:4px;overflow-wrap:anywhere}
+}
+@media (max-height:620px) {
+ .playing .machine {padding-top:4px}
+ .playing .machine .stage {height:clamp(65px,13svh,86px)}
+ .playing .machine #grid {margin:5px 0;padding:4px;gap:4px}
+ .playing .machine .extra-controls {margin-top:5px}
+ .playing .machine #spin,.playing .machine #turbo {min-height:44px;height:44px}
+ .playing .machine .back,.playing .machine #end-session {min-height:30px}
+ .playing .machine #pay-info {top:3px}
+ .imperial .machine .stage .crest {font-size:17px}
+ .imperial .machine .stage .royal {height:68%}
+}
+@media (prefers-reduced-motion:reduce) {
+ #quote.bird-enter {animation:none!important}
+}
